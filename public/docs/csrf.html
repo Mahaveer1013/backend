@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSRF Documentation | Security Demo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+  <!-- Context Banner -->
+  <div class="bg-blue-600 text-white px-4 py-2">
+    <div class="container mx-auto">
+      <p class="text-sm">DOCUMENTATION: Learn about Cross-Site Request Forgery (CSRF) vulnerabilities and mitigation strategies</p>
+    </div>
+  </div>
+
+  <div class="container mx-auto px-4 py-8 max-w-4xl">
+    <div class="flex items-center mb-6">
+      <a href="/csrf" class="text-blue-600 hover:text-blue-800 flex items-center">
+        <svg class="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+        </svg>
+        Back to Demo
+      </a>
+    </div>
+
+    <div class="bg-white rounded-lg shadow-md overflow-hidden">
+      <div class="p-6 border-b border-gray-200">
+        <h1 class="text-3xl font-bold text-gray-800">Cross-Site Request Forgery (CSRF)</h1>
+        <p class="mt-2 text-gray-600">Understanding and preventing unauthorized command transmissions</p>
+      </div>
+
+      <div class="p-6">
+        <section class="mb-8">
+          <h2 class="text-2xl font-semibold text-gray-800 mb-4">What is CSRF?</h2>
+          <p class="text-gray-700 mb-4">
+            CSRF attacks trick a victim into submitting a malicious request. They exploit the trust a web application has in the user's browser,
+            forcing the browser to perform unwanted actions on a trusted site where the user is authenticated.
+          </p>
+          <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 mb-4">
+            <div class="flex">
+              <div class="flex-shrink-0">
+                <svg class="h-5 w-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                </svg>
+              </div>
+              <div class="ml-3">
+                <p class="text-sm text-yellow-700">
+                  In our demo, the banking transfer form doesn't use CSRF tokens, making it vulnerable to attacks from malicious sites.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="mb-8">
+          <h2 class="text-2xl font-semibold text-gray-800 mb-4">How the Attack Works</h2>
+          <div class="bg-gray-50 p-4 rounded-md mb-4">
+            <ol class="list-decimal pl-5 space-y-3 text-gray-700">
+              <li>User logs into the vulnerable banking site (gets session cookie)</li>
+              <li>User visits a malicious site while still authenticated</li>
+              <li>Malicious site contains a hidden form that submits to the banking site</li>
+              <li>Browser automatically includes the session cookie with the request</li>
+              <li>Banking server processes the request as legitimate</li>
+            </ol>
+          </div>
+          <div class="bg-red-50 p-4 rounded-md border-l-4 border-red-400">
+            <h3 class="font-medium text-red-800 mb-2">Example Malicious Page</h3>
+            <pre class="bg-gray-800 text-gray-100 p-4 rounded-md overflow-x-auto text-xs">
+<code>&lt;html&gt;
+&lt;body&gt;
+  &lt;form action="https://bank.com/transfer" method="POST"&gt;
+    &lt;input type="hidden" name="to" value="attacker"&gt;
+    &lt;input type="hidden" name="amount" value="1000"&gt;
+  &lt;/form&gt;
+  &lt;script&gt;document.forms[0].submit()&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+          </div>
+        </section>
+
+        <section class="mb-8">
+          <h2 class="text-2xl font-semibold text-gray-800 mb-4">Potential Impacts</h2>
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="bg-red-50 p-4 rounded-md border-l-4 border-red-400">
+              <h3 class="font-medium text-red-800 mb-2">Unauthorized Transfers</h3>
+              <p class="text-red-700 text-sm">Attackers can transfer money without user consent</p>
+            </div>
+            <div class="bg-red-50 p-4 rounded-md border-l-4 border-red-400">
+              <h3 class="font-medium text-red-800 mb-2">Password Changes</h3>
+              <p class="text-red-700 text-sm">Change victim's password to take over account</p>
+            </div>
+            <div class="bg-red-50 p-4 rounded-md border-l-4 border-red-400">
+              <h3 class="font-medium text-red-800 mb-2">Data Modification</h3>
+              <p class="text-red-700 text-sm">Alter user preferences, contact info, etc.</p>
+            </div>
+            <div class="bg-red-50 p-4 rounded-md border-l-4 border-red-400">
+              <h3 class="font-medium text-red-800 mb-2">Account Takeover</h3>
+              <p class="text-red-700 text-sm">Combine with other attacks for full compromise</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="mb-8">
+          <h2 class="text-2xl font-semibold text-gray-800 mb-4">Mitigation Strategies</h2>
+
+          <div class="space-y-6">
+            <div class="bg-green-50 p-4 rounded-md border-l-4 border-green-400">
+              <h3 class="font-medium text-green-800 mb-2">1. CSRF Tokens</h3>
+              <p class="text-green-700 mb-3">Generate unique tokens for each form submission:</p>
+              <pre class="bg-gray-800 text-gray-100 p-4 rounded-md overflow-x-auto text-sm">
+<code>// Server-side token generation
+const csrfToken = crypto.randomBytes(32).toString('hex');
+
+// Include in form
+&lt;form action="/transfer" method="POST"&gt;
+  &lt;input type="hidden" name="_csrf" value="&lt;%= csrfToken %&gt;"&gt;
+  ...
+&lt;/form&gt;
+
+// Validate on submission
+if (req.body._csrf !== session.csrfToken) {
+  return res.status(403).send('Invalid CSRF token');
+}</code></pre>
+            </div>
+
+            <div class="bg-green-50 p-4 rounded-md border-l-4 border-green-400">
+              <h3 class="font-medium text-green-800 mb-2">2. SameSite Cookies</h3>
+              <p class="text-green-700 mb-3">Prevent cookies from being sent in cross-site requests:</p>
+              <pre class="bg-gray-800 text-gray-100 p-4 rounded-md overflow-x-auto text-sm">
+<code>Set-Cookie: sessionId=abc123; SameSite=Strict; Secure; HttpOnly</code></pre>
+              <p class="text-green-700 mt-2 text-sm">
+                <span class="font-semibold">Strict:</span> Never send in cross-site requests<br>
+                <span class="font-semibold">Lax:</span> Send for safe top-level navigation (default in modern browsers)
+              </p>
+            </div>
+
+            <div class="bg-green-50 p-4 rounded-md border-l-4 border-green-400">
+              <h3 class="font-medium text-green-800 mb-2">3. Double Submit Cookies</h3>
+              <p class="text-green-700 mb-3">Require matching values in cookie and request body:</p>
+              <pre class="bg-gray-800 text-gray-100 p-4 rounded-md overflow-x-auto text-sm">
+<code>// Set cookie
+Set-Cookie: csrf_token=RANDOM_VALUE; SameSite=Lax
+
+// Include in form
+&lt;input type="hidden" name="csrf_token" value="RANDOM_VALUE"&gt;
+
+// Validate
+if (req.cookies.csrf_token !== req.body.csrf_token) {
+  return res.status(403).send('Invalid CSRF token');
+}</code></pre>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="text-2xl font-semibold text-gray-800 mb-4">Additional Resources</h2>
+          <div class="space-y-2">
+            <a href="https://owasp.org/www-community/attacks/csrf" target="_blank" class="flex items-center text-blue-600 hover:text-blue-800">
+              <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+              </svg>
+              OWASP CSRF Documentation
+            </a>
+            <a href="https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html" target="_blank" class="flex items-center text-blue-600 hover:text-blue-800">
+              <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+              </svg>
+              CSRF Prevention Cheat Sheet
+            </a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-white border-t border-gray-200 py-6">
+    <div class="container mx-auto px-4 text-center text-gray-500 text-sm">
+      <p>Security Education Project - For demonstration purposes only</p>
+    </div>
+  </footer>
+</body>
+</html>

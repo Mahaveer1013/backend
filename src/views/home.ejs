@@ -1,0 +1,153 @@
+
+  <style>
+    .hero-gradient {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 50%, #3b82f6 100%);
+    }
+    .demo-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    }
+  </style>
+
+  <!-- Demo Cards -->
+  <div id="demos" class="container mx-auto px-4 py-16">
+    <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Security Vulnerability Demos</h2>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+      <!-- CSRF Card -->
+      <a href="/csrf" class="demo-card bg-white rounded-lg shadow-md overflow-hidden transition duration-300">
+        <div class="bg-green-600 p-4">
+          <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M12.586 4.586a2 2 0 112.828 2.828l-3 3a2 2 0 01-2.828 0 1 1 0 00-1.414 1.414 4 4 0 005.656 0l3-3a4 4 0 00-5.656-5.656l-1.5 1.5a1 1 0 101.414 1.414l1.5-1.5zm-5 5a2 2 0 012.828 0 1 1 0 101.414-1.414 4 4 0 00-5.656 0l-3 3a4 4 0 105.656 5.656l1.5-1.5a1 1 0 10-1.414-1.414l-1.5 1.5a2 2 0 11-2.828-2.828l3-3z" clip-rule="evenodd"/>
+          </svg>
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-semibold mb-2 text-gray-800">CSRF</h3>
+          <p class="text-gray-600">
+            Understand how attackers can force users to perform unwanted actions on authenticated sites.
+          </p>
+          <div class="mt-4">
+            <span class="inline-block bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs font-medium">
+              State Change Attack
+            </span>
+          </div>
+        </div>
+      </a>
+
+      <!-- XSS Card -->
+      <a href="/xss" class="demo-card bg-white rounded-lg shadow-md overflow-hidden transition duration-300">
+        <div class="bg-purple-600 p-4">
+          <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h8a2 2 0 012 2v12a1 1 0 110 2H5a1 1 0 010-2h10a1 1 0 001-1V4a1 1 0 00-1-1H5a1 1 0 00-1 1v12a2 2 0 01-2 2H3a1 1 0 110-2h1V4z" clip-rule="evenodd"/>
+          </svg>
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-semibold mb-2 text-gray-800">Cross-Site Scripting (XSS)</h3>
+          <p class="text-gray-600">
+            Learn how malicious scripts can be injected into web pages viewed by other users.
+          </p>
+          <div class="mt-4">
+            <span class="inline-block bg-purple-100 text-purple-800 px-2 py-1 rounded-full text-xs font-medium">
+              Client-Side Attack
+            </span>
+          </div>
+        </div>
+      </a>
+
+      <!-- NoSQL Injection Card -->
+      <a href="/nosql" class="demo-card bg-white rounded-lg shadow-md overflow-hidden transition duration-300">
+        <div class="bg-red-600 p-4">
+          <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M13.477 14.89A6 6 0 015.11 6.524l8.367 8.368zm1.414-1.414L6.524 5.11a6 6 0 018.367 8.367zM18 10a8 8 0 11-16 0 8 8 0 0116 0z" clip-rule="evenodd"/>
+          </svg>
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-semibold mb-2 text-gray-800">NoSQL Injection</h3>
+          <p class="text-gray-600">
+            See how attackers can exploit NoSQL queries to bypass authentication or access data.
+          </p>
+          <div class="mt-4">
+            <span class="inline-block bg-red-100 text-red-800 px-2 py-1 rounded-full text-xs font-medium">
+              Database Attack
+            </span>
+          </div>
+        </div>
+      </a>
+
+      <!-- IDOR Card -->
+      <a href="/idor" class="demo-card bg-white rounded-lg shadow-md overflow-hidden transition duration-300">
+        <div class="bg-yellow-600 p-4">
+          <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
+          </svg>
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-semibold mb-2 text-gray-800">IDOR</h3>
+          <p class="text-gray-600">
+            Discover how direct object references can expose unauthorized data when not properly protected.
+          </p>
+          <div class="mt-4">
+            <span class="inline-block bg-yellow-100 text-yellow-800 px-2 py-1 rounded-full text-xs font-medium">
+              Data Exposure
+            </span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Broken Access Control Card -->
+      <a href="/admin" class="demo-card bg-white rounded-lg shadow-md overflow-hidden transition duration-300">
+        <div class="bg-indigo-600 p-4">
+          <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/>
+          </svg>
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-semibold mb-2 text-gray-800">Broken Access Control</h3>
+          <p class="text-gray-600">
+            Learn how missing authorization checks can allow unauthorized access to privileged functionality.
+          </p>
+          <div class="mt-4">
+            <span class="inline-block bg-indigo-100 text-indigo-800 px-2 py-1 rounded-full text-xs font-medium">
+              Privilege Escalation
+            </span>
+          </div>
+        </div>
+      </a>
+
+      <!-- About Card -->
+      <div class="bg-white rounded-lg shadow-md overflow-hidden border border-gray-200">
+        <div class="bg-blue-600 p-4">
+          <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
+          </svg>
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-semibold mb-2 text-gray-800">About This Demo</h3>
+          <p class="text-gray-600 mb-4">
+            This application demonstrates common web security vulnerabilities for educational purposes.
+          </p>
+          <div class="space-y-2">
+            <div class="flex items-start">
+              <svg class="flex-shrink-0 h-5 w-5 text-blue-500" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+              </svg>
+              <span class="ml-2 text-sm text-gray-700">Safe environment for learning</span>
+            </div>
+            <div class="flex items-start">
+              <svg class="flex-shrink-0 h-5 w-5 text-blue-500" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+              </svg>
+              <span class="ml-2 text-sm text-gray-700">Detailed documentation for each vulnerability</span>
+            </div>
+            <div class="flex items-start">
+              <svg class="flex-shrink-0 h-5 w-5 text-blue-500" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+              </svg>
+              <span class="ml-2 text-sm text-gray-700">Mitigation strategies included</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>

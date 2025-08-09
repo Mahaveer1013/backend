@@ -1,0 +1,134 @@
+
+<!-- Context Banner -->
+  <div class="bg-blue-600 text-white px-4 py-2">
+    <div class="container mx-auto flex justify-between items-center">
+      <p class="text-sm">DEMO CONTEXT: This login form is vulnerable to NoSQL injection. It directly passes user input to MongoDB queries.</p>
+      <a href="/docs/nosql" class="text-white hover:text-blue-200 text-sm font-semibold">View Documentation →</a>
+    </div>
+  </div>
+
+  <div class="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-md w-full space-y-8">
+      <div class="text-center">
+        <svg class="mx-auto h-12 w-auto text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd"/>
+        </svg>
+        <h2 class="mt-6 text-3xl font-extrabold text-gray-900">
+          Admin Portal Login
+        </h2>
+        <p class="mt-2 text-sm text-gray-600">
+          Restricted access to administrative functions
+        </p>
+      </div>
+
+      <div class="bg-white py-8 px-4 shadow rounded-lg sm:px-10">
+        <form id="nosqlForm" class="space-y-6" onsubmit="nosqlLogin(event)">
+          <div>
+            <label for="username" class="block text-sm font-medium text-gray-700">
+              username
+            </label>
+            <div class="mt-1">
+              <input id="username" name="username" type="text" autocomplete="username" required
+                     class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                     value="Nan dhan da Leo doss">
+            </div>
+          </div>
+
+          <div>
+            <label for="password" class="block text-sm font-medium text-gray-700">
+              Password
+            </label>
+            <div class="mt-1">
+              <input id="password" name="password" type="text" autocomplete="current-password" required
+                     class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                     value='{ "$ne": null }'>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <div class="flex items-center">
+              <input id="remember-me" name="remember-me" type="checkbox"
+                     class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+              <label for="remember-me" class="ml-2 block text-sm text-gray-900">
+                Remember me
+              </label>
+            </div>
+
+            <div class="text-sm">
+              <a href="#" class="font-medium text-blue-600 hover:text-blue-500">
+                Forgot your password?
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <button type="submit"
+                    class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+              Sign in
+            </button>
+          </div>
+        </form>
+
+        <div id="loginResult" class="hidden mt-4 p-3 rounded-md text-sm"></div>
+
+        <div class="mt-6 bg-yellow-50 border-l-4 border-yellow-400 p-4">
+          <div class="flex">
+            <div class="flex-shrink-0">
+              <svg class="h-5 w-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+              </svg>
+            </div>
+            <div class="ml-3">
+              <h3 class="text-sm font-medium text-yellow-800">NoSQL Injection Demo</h3>
+              <div class="mt-2 text-sm text-yellow-700">
+                <p>Try these payloads in the password field:</p>
+                <ul class="list-disc pl-5 mt-1 space-y-1">
+                  <li><code class="bg-yellow-100 px-1 rounded">{ "$ne": null }</code></li>
+                  <li><code class="bg-yellow-100 px-1 rounded">{ "$gt": "" }</code></li>
+                  <li><code class="bg-yellow-100 px-1 rounded">{ "$regex": ".*" }</code></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    async function nosqlLogin(e) {
+      e.preventDefault();
+      const formData = {
+        username: document.getElementById('username').value,
+        password: document.getElementById('password').value
+      };
+
+      // Try to parse password as JSON for NoSQL injection
+      try {
+        formData.password = JSON.parse(formData.password);
+      } catch (e) {
+        // Not JSON, keep as string
+      }
+
+      try {
+        const response = await fetch('/nosql/login', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(formData)
+        });
+
+        const result = await response.text();
+        const resultEl = document.getElementById('loginResult');
+        resultEl.textContent = result;
+        resultEl.className = 'mt-4 p-3 rounded-md text-sm bg-green-100 text-green-800';
+        resultEl.classList.remove('hidden');
+      } catch (err) {
+        const resultEl = document.getElementById('loginResult');
+        resultEl.textContent = 'Login failed';
+        resultEl.className = 'mt-4 p-3 rounded-md text-sm bg-red-100 text-red-800';
+        resultEl.classList.remove('hidden');
+      }
+    }
+  </script>

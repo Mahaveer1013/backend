@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IDOR Documentation | Security Demo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+  <!-- Context Banner -->
+  <div class="bg-blue-600 text-white px-4 py-2">
+    <div class="container mx-auto">
+      <p class="text-sm">DOCUMENTATION: Learn about Insecure Direct Object Reference (IDOR) vulnerabilities and mitigation strategies</p>
+    </div>
+  </div>
+
+  <div class="container mx-auto px-4 py-8 max-w-4xl">
+    <div class="flex items-center mb-6">
+      <a href="/idor" class="text-blue-600 hover:text-blue-800 flex items-center">
+        <svg class="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+        </svg>
+        Back to Demo
+      </a>
+    </div>
+
+    <div class="bg-white rounded-lg shadow-md overflow-hidden">
+      <div class="p-6 border-b border-gray-200">
+        <h1 class="text-3xl font-bold text-gray-800">Insecure Direct Object Reference (IDOR)</h1>
+        <p class="mt-2 text-gray-600">Understanding and preventing unauthorized access to resources</p>
+      </div>
+
+      <div class="p-6">
+        <section class="mb-8">
+          <h2 class="text-2xl font-semibold text-gray-800 mb-4">What is IDOR?</h2>
+          <p class="text-gray-700 mb-4">
+            IDOR occurs when an application provides direct access to objects based on user-supplied input without proper authorization checks.
+            Attackers can manipulate references to access unauthorized data.
+          </p>
+          <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 mb-4">
+            <div class="flex">
+              <div class="flex-shrink-0">
+                <svg class="h-5 w-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                </svg>
+              </div>
+              <div class="ml-3">
+                <p class="text-sm text-yellow-700">
+                  In our demo, the profile viewer doesn't verify if the logged-in user should have access to the requested profile.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="mb-8">
+          <h2 class="text-2xl font-semibold text-gray-800 mb-4">How the Attack Works</h2>
+          <div class="bg-gray-50 p-4 rounded-md mb-4">
+            <h3 class="font-medium text-gray-800 mb-2">Vulnerable Code:</h3>
+            <pre class="bg-gray-800 text-gray-100 p-4 rounded-md overflow-x-auto text-sm">
+<code>// Dangerous - no authorization check
+app.get('/users/:email', authenticate, async (req, res) => {
+  const user = await User.findOne({ email: req.params.email });
+  res.send(user);
+});</code></pre>
+          </div>
+          <div class="bg-red-50 p-4 rounded-md border-l-4 border-red-400">
+            <h3 class="font-medium text-red-800 mb-2">Attack Scenario:</h3>
+            <ol class="list-decimal pl-5 space-y-2 text-red-700">
+              <li>User logs in with their own account (user@example.com)</li>
+              <li>They modify the request to view admin@example.com's profile</li>
+              <li>Server returns sensitive admin details without checking permissions</li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="mb-8">
+          <h2 class="text-2xl font-semibold text-gray-800 mb-4">Potential Impacts</h2>
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="bg-red-50 p-4 rounded-md border-l-4 border-red-400">
+              <h3 class="font-medium text-red-800 mb-2">Data Exposure</h3>
+              <p class="text-red-700 text-sm">Access sensitive user information like emails, addresses, payment info</p>
+            </div>
+            <div class="bg-red-50 p-4 rounded-md border-l-4 border-red-400">
+              <h3 class="font-medium text-red-800 mb-2">Privilege Escalation</h3>
+              <p class="text-red-700 text-sm">View admin interfaces or functionality</p>
+            </div>
+            <div class="bg-red-50 p-4 rounded-md border-l-4 border-red-400">
+              <h3 class="font-medium text-red-800 mb-2">Account Takeover</h3>
+              <p class="text-red-700 text-sm">Access password reset tokens or security questions</p>
+            </div>
+            <div class="bg-red-50 p-4 rounded-md border-l-4 border-red-400">
+              <h3 class="font-medium text-red-800 mb-2">Data Manipulation</h3>
+              <p class="text-red-700 text-sm">Modify or delete other users' data</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="mb-8">
+          <h2 class="text-2xl font-semibold text-gray-800 mb-4">Mitigation Strategies</h2>
+
+          <div class="space-y-6">
+            <div class="bg-green-50 p-4 rounded-md border-l-4 border-green-400">
+              <h3 class="font-medium text-green-800 mb-2">1. Indirect Object References</h3>
+              <p class="text-green-700 mb-3">Use mapped IDs instead of direct references:</p>
+              <pre class="bg-gray-800 text-gray-100 p-4 rounded-md overflow-x-auto text-sm">
+<code>// Server maintains mapping between IDs and objects
+const user = await User.findById(req.params.id);
+if (!user || user.owner !== req.user.id) {
+  return res.status(403).send('Access denied');
+}</code></pre>
+            </div>
+
+            <div class="bg-green-50 p-4 rounded-md border-l-4 border-green-400">
+              <h3 class="font-medium text-green-800 mb-2">2. Authorization Checks</h3>
+              <p class="text-green-700 mb-3">Always verify permissions before returning data:</p>
+              <pre class="bg-gray-800 text-gray-100 p-4 rounded-md overflow-x-auto text-sm">
+<code>app.get('/users/:id', authenticate, async (req, res) => {
+  const user = await User.findById(req.params.id);
+
+  // Check if current user can access this profile
+  if (!user || (user.email !== req.user.email && req.user.role !== 'admin')) {
+    return res.status(403).send('Access denied');
+  }
+
+  res.send(user);
+});</code></pre>
+            </div>
+
+            <div class="bg-green-50 p-4 rounded-md border-l-4 border-green-400">
+              <h3 class="font-medium text-green-800 mb-2">3. Role-Based Access Control</h3>
+              <p class="text-green-700 mb-3">Implement proper RBAC:</p>
+              <pre class="bg-gray-800 text-gray-100 p-4 rounded-md overflow-x-auto text-sm">
+<code>function checkPermission(user, resource, action) {
+  const permissions = {
+    admin: { user: ['read', 'update', 'delete'] },
+    user: { user: ['read:self'] }
+  };
+
+  return permissions[user.role]?.[resource]?.includes(action) ||
+         permissions[user.role]?.[resource]?.includes(`${action}:self`);
+}</code></pre>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="text-2xl font-semibold text-gray-800 mb-4">Additional Resources</h2>
+          <div class="space-y-2">
+            <a href="https://owasp.org/www-community/attacks/Insecure_Direct_Object_Reference" target="_blank" class="flex items-center text-blue-600 hover:text-blue-800">
+              <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+              </svg>
+              OWASP IDOR Documentation
+            </a>
+            <a href="https://cheatsheetseries.owasp.org/cheatsheets/Access_Control_Cheat_Sheet.html" target="_blank" class="flex items-center text-blue-600 hover:text-blue-800">
+              <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+              </svg>
+              Access Control Cheat Sheet
+            </a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-white border-t border-gray-200 py-6">
+    <div class="container mx-auto px-4 text-center text-gray-500 text-sm">
+      <p>Security Education Project - For demonstration purposes only</p>
+    </div>
+  </footer>
+</body>
+</html>

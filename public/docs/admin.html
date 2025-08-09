@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Broken Access Control Documentation | Security Demo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+  <!-- Context Banner -->
+  <div class="bg-blue-600 text-white px-4 py-2">
+    <div class="container mx-auto">
+      <p class="text-sm">DOCUMENTATION: Learn about Broken Access Control vulnerabilities and mitigation strategies</p>
+    </div>
+  </div>
+
+  <div class="container mx-auto px-4 py-8 max-w-4xl">
+    <div class="flex items-center mb-6">
+      <a href="/admin" class="text-blue-600 hover:text-blue-800 flex items-center">
+        <svg class="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+        </svg>
+        Back to Demo
+      </a>
+    </div>
+
+    <div class="bg-white rounded-lg shadow-md overflow-hidden">
+      <div class="p-6 border-b border-gray-200">
+        <h1 class="text-3xl font-bold text-gray-800">Broken Access Control</h1>
+        <p class="mt-2 text-gray-600">Understanding and preventing unauthorized access to functionality</p>
+      </div>
+
+      <div class="p-6">
+        <section class="mb-8">
+          <h2 class="text-2xl font-semibold text-gray-800 mb-4">What is Broken Access Control?</h2>
+          <p class="text-gray-700 mb-4">
+            Broken Access Control occurs when restrictions on what authenticated users are allowed to do are not properly enforced.
+            Attackers can exploit these flaws to access unauthorized functionality or data.
+          </p>
+          <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 mb-4">
+            <div class="flex">
+              <div class="flex-shrink-0">
+                <svg class="h-5 w-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                </svg>
+              </div>
+              <div class="ml-3">
+                <p class="text-sm text-yellow-700">
+                  In our demo, the admin panel is accessible to any authenticated user, regardless of their role.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="mb-8">
+          <h2 class="text-2xl font-semibold text-gray-800 mb-4">How the Vulnerability Works</h2>
+          <div class="bg-gray-50 p-4 rounded-md mb-4">
+            <h3 class="font-medium text-gray-800 mb-2">Vulnerable Code:</h3>
+            <pre class="bg-gray-800 text-gray-100 p-4 rounded-md overflow-x-auto text-sm">
+<code>// Missing role check
+app.get('/admin', authenticate, (req, res) => {
+  res.render('admin', { user: req.user });
+});</code></pre>
+          </div>
+          <div class="bg-red-50 p-4 rounded-md border-l-4 border-red-400">
+            <h3 class="font-medium text-red-800 mb-2">Attack Scenario:</h3>
+            <ol class="list-decimal pl-5 space-y-2 text-red-700">
+              <li>Attacker logs in with a low-privilege account</li>
+              <li>They guess or discover the /admin URL</li>
+              <li>Server grants access without checking user role</li>
+              <li>Attacker gains admin privileges</li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="mb-8">
+          <h2 class="text-2xl font-semibold text-gray-800 mb-4">Potential Impacts</h2>
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="bg-red-50 p-4 rounded-md border-l-4 border-red-400">
+              <h3 class="font-medium text-red-800 mb-2">Privilege Escalation</h3>
+              <p class="text-red-700 text-sm">Regular users gain admin capabilities</p>
+            </div>
+            <div class="bg-red-50 p-4 rounded-md border-l-4 border-red-400">
+              <h3 class="font-medium text-red-800 mb-2">Data Breach</h3>
+              <p class="text-red-700 text-sm">Access sensitive admin-only data</p>
+            </div>
+            <div class="bg-red-50 p-4 rounded-md border-l-4 border-red-400">
+              <h3 class="font-medium text-red-800 mb-2">System Compromise</h3>
+              <p class="text-red-700 text-sm">Modify system configurations</p>
+            </div>
+            <div class="bg-red-50 p-4 rounded-md border-l-4 border-red-400">
+              <h3 class="font-medium text-red-800 mb-2">User Management</h3>
+              <p class="text-red-700 text-sm">Create/delete users or change permissions</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="mb-8">
+          <h2 class="text-2xl font-semibold text-gray-800 mb-4">Mitigation Strategies</h2>
+
+          <div class="space-y-6">
+            <div class="bg-green-50 p-4 rounded-md border-l-4 border-green-400">
+              <h3 class="font-medium text-green-800 mb-2">1. Role-Based Access Control</h3>
+              <p class="text-green-700 mb-3">Implement proper role checking middleware:</p>
+              <pre class="bg-gray-800 text-gray-100 p-4 rounded-md overflow-x-auto text-sm">
+<code>function adminOnly(req, res, next) {
+  if (req.user?.role !== 'admin') {
+    return res.status(403).send('Access denied');
+  }
+  next();
+}
+
+app.get('/admin', authenticate, adminOnly, (req, res) => {
+  res.render('admin', { user: req.user });
+});</code></pre>
+            </div>
+
+            <div class="bg-green-50 p-4 rounded-md border-l-4 border-green-400">
+              <h3 class="font-medium text-green-800 mb-2">2. Default Deny</h3>
+              <p class="text-green-700 mb-3">Deny access by default, allow only explicitly:</p>
+              <pre class="bg-gray-800 text-gray-100 p-4 rounded-md overflow-x-auto text-sm">
+<code>// Centralized ACL configuration
+const acl = {
+  admin: ['/admin', '/users', '/settings'],
+  user: ['/profile', '/dashboard']
+};
+
+function checkPermission(user, path) {
+  return acl[user.role]?.some(allowedPath =>
+    path.startsWith(allowedPath)
+  );
+}</code></pre>
+            </div>
+
+            <div class="bg-green-50 p-4 rounded-md border-l-4 border-green-400">
+              <h3 class="font-medium text-green-800 mb-2">3. Logging & Monitoring</h3>
+              <p class="text-green-700 mb-3">Track access attempts to sensitive routes:</p>
+              <pre class="bg-gray-800 text-gray-100 p-4 rounded-md overflow-x-auto text-sm">
+<code>app.get('/admin', authenticate, (req, res, next) => {
+  if (req.user.role !== 'admin') {
+    logSecurityEvent({
+      type: 'UNAUTHORIZED_ACCESS_ATTEMPT',
+      userId: req.user.id,
+      path: '/admin'
+    });
+    return res.status(403).send('Access denied');
+  }
+  next();
+});</code></pre>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="text-2xl font-semibold text-gray-800 mb-4">Additional Resources</h2>
+          <div class="space-y-2">
+            <a href="https://owasp.org/www-project-top-ten/2017/A5_2017-Broken_Access_Control" target="_blank" class="flex items-center text-blue-600 hover:text-blue-800">
+              <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+              </svg>
+              OWASP Broken Access Control
+            </a>
+            <a href="https://cheatsheetseries.owasp.org/cheatsheets/Access_Control_Cheat_Sheet.html" target="_blank" class="flex items-center text-blue-600 hover:text-blue-800">
+              <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+              </svg>
+              Access Control Cheat Sheet
+            </a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-white border-t border-gray-200 py-6">
+    <div class="container mx-auto px-4 text-center text-gray-500 text-sm">
+      <p>Security Education Project - For demonstration purposes only</p>
+    </div>
+  </footer>
+</body>
+</html>
